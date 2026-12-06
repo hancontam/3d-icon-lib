@@ -3,7 +3,7 @@ import {homeURL,loc} from './locale.js';
 const l=loc;
 const artPath=(variant,name)=>new URL('./assets/'+variant+'/'+name+'.webp',import.meta.url).href;
 const icon=(name,size)=>'<img class="look-icon" width="'+size+'" height="'+size+'" data-art="'+name+'" src="'+artPath('clay',name)+'" alt="">';
-const caption=(title,note,id)=>'<figcaption><div><h3>'+title+'</h3><p>'+note+'</p></div><button type="button" class="look-link" data-look-icon="'+id+'">'+l('Xem icon','View icon','查看图标')+'</button></figcaption>';
+const caption=(title,note,id)=>'<figcaption><div><h3>'+title+'</h3><p>'+note+'</p></div><button type="button" class="button subtle look-link" data-look-icon="'+id+'">'+l('Xem icon','View icon','查看图标')+'</button></figcaption>';
 const use=(key,stage,cap)=>'<figure class="look-case look-'+key+'"><div class="look-stage">'+stage+'</div>'+cap+'</figure>';
 const bottle=()=>icon('water-bottle',196);
 const inline=(name,label)=>'<span>'+icon(name,24)+label+'</span>';
