@@ -63,7 +63,7 @@ export default [
   {
     "id": "battery",
     "label": "Pin",
-    "clay": false,
+    "clay": true,
     "pastel": true
   },
   {
@@ -81,13 +81,13 @@ export default [
   {
     "id": "chat",
     "label": "Tin nhắn",
-    "clay": false,
+    "clay": true,
     "pastel": true
   },
   {
     "id": "check",
     "label": "Hoàn thành",
-    "clay": false,
+    "clay": true,
     "pastel": true
   },
   {
@@ -129,7 +129,7 @@ export default [
   {
     "id": "droplet",
     "label": "Giọt nước",
-    "clay": false,
+    "clay": true,
     "pastel": true
   },
   {
@@ -141,7 +141,7 @@ export default [
   {
     "id": "flame",
     "label": "Ngọn lửa",
-    "clay": false,
+    "clay": true,
     "pastel": true
   },
   {
@@ -153,7 +153,7 @@ export default [
   {
     "id": "folder",
     "label": "Thư mục",
-    "clay": false,
+    "clay": true,
     "pastel": true
   },
   {
@@ -207,7 +207,7 @@ export default [
   {
     "id": "leaf",
     "label": "Chiếc lá",
-    "clay": false,
+    "clay": true,
     "pastel": true
   },
   {
@@ -225,7 +225,7 @@ export default [
   {
     "id": "lock",
     "label": "Ổ khóa",
-    "clay": false,
+    "clay": true,
     "pastel": true
   },
   {
@@ -291,19 +291,19 @@ export default [
   {
     "id": "search",
     "label": "Tìm kiếm",
-    "clay": false,
+    "clay": true,
     "pastel": true
   },
   {
     "id": "settings",
     "label": "Cài đặt",
-    "clay": false,
+    "clay": true,
     "pastel": true
   },
   {
     "id": "shopping-bag",
     "label": "Túi mua sắm",
-    "clay": false,
+    "clay": true,
     "pastel": true
   },
   {
@@ -345,7 +345,7 @@ export default [
   {
     "id": "timer",
     "label": "Đồng hồ bấm giờ",
-    "clay": false,
+    "clay": true,
     "pastel": true
   },
   {
