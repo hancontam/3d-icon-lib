@@ -11,7 +11,10 @@ export function WaterReminder() {
       喝水
     &lt;/button&gt;
   );
-}</code></pre><button class="copy" type="button" data-copy="react-code">复制</button></div><p>默认尺寸为 40 px。图标单独传达含义时，请提供 alt 文本。</p></section>
+}</code></pre><button class="copy" type="button" data-copy="react-code">复制</button></div><p>默认尺寸为 40 px。图标单独传达含义时，请提供 alt 文本。</p><p>只用少量图标时，将 <code>react/lite</code> 与单个图标导入配合使用，无需加载整套图标。</p><div class="code"><pre><code id="lite-code">import { Icon } from 'tamcon-3d-icons/react/lite';
+import bottle from 'tamcon-3d-icons/icons/clay/water-bottle';
+
+&lt;Icon src={bottle} size={48} alt="" /&gt;</code></pre><button class="copy" type="button" data-copy="lite-code">复制</button></div></section>
 <section id="javascript"><h2>JavaScript 与 TypeScript</h2><p>软件包附带 TypeScript 类型声明。iconUrl() 返回 WebP data URL，无需联网加载。</p><div class="code"><pre><code id="js-code">import { iconUrl } from 'tamcon-3d-icons';
 
 const img = new Image(48, 48);
@@ -20,6 +23,6 @@ img.alt = '水瓶';
 document.body.append(img);</code></pre><button class="copy" type="button" data-copy="js-code">复制</button></div><div class="table-wrap"><table><thead><tr><th scope="col">API</th><th scope="col">用途</th></tr></thead><tbody><tr><td><code>iconNames</code></td><td>列出可用图标的名称。</td></tr><tr><td><code>variants</code></td><td>列出两种风格。</td></tr><tr><td><code>iconVariants(name)</code></td><td>查看某个图标有哪些风格。</td></tr><tr><td><code>hasIcon(name, variant?)</code></td><td>检查指定名称或名称与风格的组合。</td></tr><tr><td><code>iconUrl(name, options?)</code></td><td>获取 WebP URL；名称不存在时抛出错误。</td></tr></tbody></table></div></section>
 <section id="html"><h2>单张图片与 HTML</h2><p>只用少数图标时，可在 Vite 或支持 WebP 的打包工具中单独导入图片，避免把整套图片数据打包进 JavaScript。</p><div class="code"><pre><code id="asset-code">import bottle from 'tamcon-3d-icons/assets/soft-pastel/water-bottle.webp';</code></pre><button class="copy" type="button" data-copy="asset-code">复制</button></div><p>也可以在图标库中下载图片，再用 img 标签引用。若内容安全策略不允许 img-src 使用 data:，请使用这种方式。 <a href="../../#library" data-home="library">图标</a></p><div class="code"><pre><code id="html-code">&lt;img src="./images/water-bottle-soft-pastel.webp"
      width="48" height="48" alt="水瓶"&gt;</code></pre><button class="copy" type="button" data-copy="html-code">复制</button></div></section>
-<section id="variants"><h2>图标风格</h2><p><strong>Clay</strong> 以奶油色和灰蓝色为主。<strong>Soft Pastel</strong> 的粉彩配色更丰富。网站上的两种风格都使用透明背景：Clay 可下载 1600 × 1600 PNG 或 WebP，Soft Pastel 可下载 WebP。</p><p>npm 0.1.0 仍包含 48 个带灰蓝背景的 Clay 图标和 24 个 Soft Pastel 图标。请从网站下载新版透明图片或复制 HTML。</p><p>npm 软件包默认使用 <code>clay</code>。如果所选风格缺失，则使用另一种风格。设置 <code>fallback: false</code> 可关闭此行为。</p></section>
+<section id="variants"><h2>图标风格</h2><p><strong>Clay</strong> 以奶油色和灰蓝色为主。<strong>Soft Pastel</strong> 的粉彩配色更丰富。网站上的两种风格都使用透明背景：Clay 可下载 1600 × 1600 PNG 或 WebP，Soft Pastel 可下载 WebP。</p><p>npm 0.2.0 包含全部 120 张透明背景的 WebP 图标，每种风格各 60 张。</p><p>npm 软件包默认使用 <code>clay</code>。如果所选风格缺失，则使用另一种风格。设置 <code>fallback: false</code> 可关闭此行为。</p></section>
 <section id="license"><h2>许可</h2><p>代码： <a href="https://github.com/hancontam/3d-icon-lib/blob/main/licenses/MIT.txt">MIT</a>. 图标： <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></section>
 <p id="copy-status" role="status" class="sr-only"></p></article></main><footer class="shell footer"><span>TamCon 3D Icons</span><a href="../../" data-home="">图标</a><a href="https://github.com/hancontam/3d-icon-lib">GitHub</a></footer></body></html>

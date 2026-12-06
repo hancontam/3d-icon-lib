@@ -1,38 +1,36 @@
 # TamCon 3D Icons
 
-[Thư viện icon](https://hancontam.qd.je/) · Tài liệu: [VI](https://hancontam.qd.je/docs/) / [EN](https://hancontam.qd.je/docs/en/) / [中文](https://hancontam.qd.je/docs/zh/) · [npm](https://www.npmjs.com/package/tamcon-3d-icons)
+[Icon library](https://hancontam.qd.je/) · [Showcase](https://hancontam.qd.je/showcase/) · [Documentation](https://hancontam.qd.je/docs/en/) · [npm](https://www.npmjs.com/package/tamcon-3d-icons)
 
-Showcase có 60 tên icon, mỗi tên có đủ hai phong cách Clay và Soft Pastel. Cả hai đều có nền trong suốt.
+60 icons in two styles, **Clay** and **Soft Pastel**. All 120 variants are transparent 384 × 384 WebP images with consistent visual sizing.
 
-Gói npm 0.1.0 vẫn chứa 48 bản Clay có nền và 24 bản Soft Pastel. Tải Clay trong suốt hoặc các biến thể còn lại trực tiếp từ showcase.
-
-## Cài đặt
+## Install
 
 ```sh
 npm install tamcon-3d-icons
 ```
 
-```jsx
-import { Icon } from 'tamcon-3d-icons/react';
+For a small React interface, import only the icons you use:
 
-<Icon name="water-bottle" variant="soft-pastel" size={48} />
+```jsx
+import { Icon } from 'tamcon-3d-icons/react/lite';
+import bottle from 'tamcon-3d-icons/icons/clay/water-bottle';
+
+<Icon src={bottle} size={48} alt="" />
 ```
 
-Với JavaScript hoặc TypeScript, import `iconUrl` từ `tamcon-3d-icons`. Chỉ cần vài icon? Import từng file từ `tamcon-3d-icons/assets/<variant>/<icon>.webp`. Xem [tài liệu](https://hancontam.qd.je/docs/) cho API và ví dụ.
+The name-based React component and `iconUrl()` remain available for dynamic lookups. They load the full collection. To use an image file instead of a data URL, import it from `tamcon-3d-icons/assets/<style>/<name>.webp` with a compatible bundler, or download it from the [icon library](https://hancontam.qd.je/#library).
 
-## Chạy showcase
+## Run the site locally
 
-Từ gốc repo, chạy `python -m http.server 4173` và mở `http://localhost:4173`. Đây là website tĩnh, dùng chung CSS cho thư viện và docs, không cần WebGL hay dựng dự án.
+Run `python -m http.server 4173` from the repository root. Open `http://localhost:4173` to browse the library or `http://localhost:4173/showcase/` to see the icons in use. No build step is required.
 
-- `icons/`: PNG Clay gốc, giữ nguyên URL cũ.
-- `assets/clay-transparent/`: PNG Clay 1600 × 1600 nền trong suốt.
-- `assets/clay/`, `assets/soft-pastel/`: WebP 384 × 384 nền trong suốt, đã cân phần hình trong cùng khung để hai kiểu hiển thị đồng đều hơn. Bản trước khi cân cỡ nằm trong [lịch sử repo](https://github.com/hancontam/3d-icon-lib/tree/63b81fbf18c84bf9d385161a0c6228241e0fe2db/assets).
-- `docs/`: hướng dẫn sử dụng package.
-- `site.css`: màu, chữ, nút và trạng thái tương tác dùng chung.
-- `scripts/manifest.mjs`: tạo danh sách icon từ ảnh thực tế.
+- `icons/`: original Clay PNGs.
+- `assets/clay-transparent/`: transparent 1600 × 1600 Clay PNGs.
+- `assets/clay/` and `assets/soft-pastel/`: transparent WebPs used on the site and in the npm package.
 
-Sau khi thêm ảnh, chạy `node scripts/manifest.mjs` và commit manifest cùng ảnh. Kiểm tra bằng `node scripts/manifest.mjs --check`.
+After adding an icon, run `node scripts/manifest.mjs` to regenerate the catalog and `node scripts/manifest.mjs --check` to verify it.
 
-## Giấy phép
+## License
 
-Mã: [MIT](licenses/MIT.txt). Hình icon: [CC BY 4.0](licenses/CC-BY-4.0.txt).
+Code: [MIT](licenses/MIT.txt). Icon artwork: [CC BY 4.0](licenses/CC-BY-4.0.txt).

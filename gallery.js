@@ -5,8 +5,6 @@ const en=x=>x.id.replaceAll('-',' ').replace(/^./, c=>c.toUpperCase());
 const name=x=>loc(x.label,en(x),zh[x.id]??en(x));import {setupCopy} from './copy.js';
 const q=s=>document.querySelector(s), el=(tag,t='')=>Object.assign(document.createElement(tag),{textContent:t});
 const imgPath=(id,style)=>new URL('./assets/'+style+'/'+id+'.webp',import.meta.url).href;
-// Soft Pastel assets in the published npm 0.1.0 tarball.
-const npmPastel010=new Set('battery bell calendar camera chat check cloud coffee-mug droplet envelope flame folder heart house leaf lock moon music-note search settings shopping-bag sun timer water-bottle'.split(' '));
 const styles={'clay':'Clay','soft-pastel':'Soft Pastel'};
 const choices=x=>[...(x.clay?['clay']:[]),...(x.pastel?['soft-pastel']:[])];
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replaceAll('đ','d').replaceAll('-',' ');
@@ -31,8 +29,8 @@ function code(){
  if(!active)return;
  const {id}=active, label=name(active), url=new URL(imgPath(id,choice),location.href).href;
  q('#snippet').textContent={
-  react:`import { Icon } from 'tamcon-3d-icons/react';\n\n<Icon name="${id}" variant="${choice}" size={48} />`,
-  js:`import { iconUrl } from 'tamcon-3d-icons';\n\nconst img = new Image(48, 48);\nimg.src = iconUrl('${id}', { variant: '${choice}' });\nimg.alt = ${JSON.stringify(label)};\ndocument.body.append(img);`,
+  react:`import { Icon } from 'tamcon-3d-icons/react/lite';\nimport src from 'tamcon-3d-icons/icons/${choice}/${id}';\n\n<Icon src={src} size={48} alt={` + JSON.stringify(label) + `} />`,
+  js:`import src from 'tamcon-3d-icons/icons/${choice}/${id}';\n\nconst img = new Image(48, 48);\nimg.src = src;\nimg.alt = ${JSON.stringify(label)};\ndocument.body.append(img);`,
   html:`<img src="${url}"\n     width="48" height="48" alt=${JSON.stringify(label)}>`
  }[format];
 }
@@ -46,19 +44,13 @@ function update(){
  im.src=src;im.alt=label+' · '+styles[choice];im.parentElement.classList.toggle('is-pastel',choice==='soft-pastel');
  webp.href=src;webp.download=`${id}-${choice}.webp`;
  png.hidden=choice!=='clay';if(!png.hidden){png.href=new URL('./assets/clay-transparent/'+id+'.png',import.meta.url);png.download=id+'-clay.png';}
- const onNpm=choice==='soft-pastel'&&npmPastel010.has(id);
- const notice=q('#variant-availability');notice.hidden=onNpm;
- notice.textContent=choice==='clay'
-  ?loc('Clay nền trong suốt chưa có trong npm 0.1.0. Tải ảnh hoặc dùng HTML.','Transparent Clay is not included in npm 0.1.0. Download the image or use HTML.','透明背景的 Clay 尚未包含在 npm 0.1.0 中。可下载图片或使用 HTML。')
-  :loc('Biến thể này có trên web, chưa có trong npm 0.1.0. Tải WebP hoặc dùng HTML.','This variant is on the web, not in npm 0.1.0. Download the WebP or use HTML.','该变体已在网站提供，尚未进入 npm 0.1.0。请下载 WebP 或使用 HTML。');
- for(const tab of q('#formats').querySelectorAll('[data-format]'))tab.hidden=!onNpm&&tab.dataset.format!=='html';
- format=onNpm?preferredFormat:'html';press('format',format);press('variant',choice);code();
+ format=preferredFormat;press('format',format);press('variant',choice);code();
 }
 if(grid){
  bind('filter',x=>{mode=x;render()});
  input.addEventListener('input',render);
 }
-bind('format',x=>{format=x;if(q('#variant-availability').hidden)preferredFormat=x;code()});
+bind('format',x=>{format=x;preferredFormat=x;code()});
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 localizeGallery();mountPreferences();setupCopy();
 if(grid){
