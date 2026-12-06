@@ -26,7 +26,7 @@ Từ gốc repo, chạy `python -m http.server 4173` và mở `http://localhost:
 
 - `icons/`: PNG Clay gốc, giữ nguyên URL cũ.
 - `assets/clay-transparent/`: PNG Clay 1600 × 1600 nền trong suốt.
-- `assets/clay/`, `assets/soft-pastel/`: WebP hiển thị và tải trên showcase.
+- `assets/clay/`, `assets/soft-pastel/`: WebP 384 × 384 nền trong suốt, đã cân phần hình trong cùng khung để hai kiểu hiển thị đồng đều hơn. Bản trước khi cân cỡ nằm trong [lịch sử repo](https://github.com/hancontam/3d-icon-lib/tree/63b81fbf18c84bf9d385161a0c6228241e0fe2db/assets).
 - `docs/`: hướng dẫn sử dụng package.
 - `site.css`: màu, chữ, nút và trạng thái tương tác dùng chung.
 - `scripts/manifest.mjs`: tạo danh sách icon từ ảnh thực tế.
