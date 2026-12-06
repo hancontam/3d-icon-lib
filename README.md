@@ -1,6 +1,6 @@
 # TamCon 3D Icons
 
-[Thư viện icon](https://hancontam.qd.je/) · [Tài liệu](https://hancontam.qd.je/docs/) · [npm](https://www.npmjs.com/package/tamcon-3d-icons)
+[Thư viện icon](https://hancontam.qd.je/) · Tài liệu: [VI](https://hancontam.qd.je/docs/) / [EN](https://hancontam.qd.je/docs/en/) / [中文](https://hancontam.qd.je/docs/zh/) · [npm](https://www.npmjs.com/package/tamcon-3d-icons)
 
 Icon 3D cho web: 60 tên, 72 ảnh gồm Clay (48) và Soft Pastel (24). Những icon chung giữ cùng tên để đổi phong cách trong code.
 
@@ -32,4 +32,4 @@ Sau khi thêm ảnh, chạy `node scripts/manifest.mjs` và commit manifest cùn
 
 ## Giấy phép
 
-Mã: [MIT](LICENSE-CODE). Hình icon: [CC BY 4.0](LICENSE-ICONS). Ghi công **TamCon 3D Icons** và nêu nếu đã chỉnh sửa ảnh.
+Mã: [MIT](licenses/MIT.txt). Hình icon: [CC BY 4.0](licenses/CC-BY-4.0.txt).

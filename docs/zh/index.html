@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-Hans" data-docs><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="在 React、JavaScript 中使用 TamCon 图标，或直接使用图片。两种风格中的同一图标共用一个名称。"><title>TamCon 图标使用文档 · TamCon</title><link rel="icon" href="../../assets/soft-pastel/water-bottle.webp"><link rel="stylesheet" href="../../site.css"><link rel="stylesheet" href="../../preferences.css"><script src="../../theme-init.js"></script><script type="module" src="../../docs.js"></script></head>
+<body><a class="skip" href="#main">跳转到正文</a><header class="top"><div class="shell nav"><a class="brand" href="../../"><span class="mark" aria-hidden="true"></span>TamCon <small>3D Icons</small></a><nav aria-label="主导航"><a href="../../">图标</a><a aria-current="page" href="./">文档</a><a class="external" href="https://github.com/hancontam/3d-icon-lib">GitHub</a></nav></div></header>
+<main id="main" class="shell doc-layout"><nav class="doc-nav" aria-label="本页目录"><a href="#install">安装</a><a href="#react">React</a><a href="#javascript">JavaScript 与 TypeScript</a><a href="#html">单张图片与 HTML</a><a href="#variants">图标风格</a><a href="#license">许可</a></nav><article class="doc"><h1>TamCon 图标使用文档</h1><p class="lead">在 React、JavaScript 中使用 TamCon 图标，或直接使用图片。两种风格中的同一图标共用一个名称。</p>
+<section id="install"><h2>安装</h2><p>如果项目使用 npm 和 Node.js 18 或更高版本：</p><div class="code"><pre><code id="install-cmd">npm install tamcon-3d-icons</code></pre><button class="copy" type="button" data-copy="install-cmd">复制</button></div><p><a href="https://www.npmjs.com/package/tamcon-3d-icons">查看 npm 软件包</a></p></section>
+<section id="react"><h2>React</h2><p>Icon 组件支持 React 17、18 和 19。它在网页上渲染 img 元素，不是 React Native 组件。</p><div class="code"><pre><code id="react-code">import { Icon } from 'tamcon-3d-icons/react';
+
+export function WaterReminder() {
+  return (
+    &lt;button type="button"&gt;
+      &lt;Icon name="water-bottle" variant="soft-pastel" size={48} /&gt;
+      喝水
+    &lt;/button&gt;
+  );
+}</code></pre><button class="copy" type="button" data-copy="react-code">复制</button></div><p>默认尺寸为 40 px。图标单独传达含义时，请提供 alt 文本。</p></section>
+<section id="javascript"><h2>JavaScript 与 TypeScript</h2><p>软件包附带 TypeScript 类型声明。iconUrl() 返回 WebP data URL，无需联网加载。</p><div class="code"><pre><code id="js-code">import { iconUrl } from 'tamcon-3d-icons';
+
+const img = new Image(48, 48);
+img.src = iconUrl('water-bottle', { variant: 'soft-pastel' });
+img.alt = '水瓶';
+document.body.append(img);</code></pre><button class="copy" type="button" data-copy="js-code">复制</button></div><div class="table-wrap"><table><thead><tr><th scope="col">API</th><th scope="col">用途</th></tr></thead><tbody><tr><td><code>iconNames</code></td><td>列出可用图标的名称。</td></tr><tr><td><code>variants</code></td><td>列出两种风格。</td></tr><tr><td><code>iconVariants(name)</code></td><td>查看某个图标有哪些风格。</td></tr><tr><td><code>hasIcon(name, variant?)</code></td><td>检查指定名称或名称与风格的组合。</td></tr><tr><td><code>iconUrl(name, options?)</code></td><td>获取 WebP URL；名称不存在时抛出错误。</td></tr></tbody></table></div></section>
+<section id="html"><h2>单张图片与 HTML</h2><p>只用少数图标时，可在 Vite 或支持 WebP 的打包工具中单独导入图片，避免把整套图片数据打包进 JavaScript。</p><div class="code"><pre><code id="asset-code">import bottle from 'tamcon-3d-icons/assets/soft-pastel/water-bottle.webp';</code></pre><button class="copy" type="button" data-copy="asset-code">复制</button></div><p>也可以在图标库中下载图片，再用 img 标签引用。若内容安全策略不允许 img-src 使用 data:，请使用这种方式。 <a href="../../#library" data-home="library">图标</a></p><div class="code"><pre><code id="html-code">&lt;img src="./images/water-bottle-soft-pastel.webp"
+     width="48" height="48" alt="水瓶"&gt;</code></pre><button class="copy" type="button" data-copy="html-code">复制</button></div></section>
+<section id="variants"><h2>图标风格</h2><p>Clay 使用奶油色和灰蓝色，背景为浅蓝灰色。图标库提供 WebP 和原始 PNG。Soft Pastel 色彩更多，使用透明背景，提供 WebP。</p><p>默认使用 clay。所选风格缺少该图标时，软件包会使用另一种风格。设置 fallback: false 可关闭此行为。</p></section>
+<section id="license"><h2>许可</h2><p>代码： <a href="https://github.com/hancontam/3d-icon-lib/blob/main/licenses/MIT.txt">MIT</a>. 图标： <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></section>
+<p id="copy-status" role="status" class="sr-only"></p></article></main><footer class="shell footer"><span>TamCon 3D Icons</span><a href="../../" data-home="">图标</a><a href="https://github.com/hancontam/3d-icon-lib">GitHub</a></footer></body></html>

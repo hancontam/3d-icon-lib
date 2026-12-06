@@ -1,5 +1,5 @@
-TamCon 3D Icons: package licensing
-- JavaScript, React components, and TypeScript declarations: MIT. See LICENSE-CODE.
-- Icon artwork and rendered assets (including copies encoded in dist/data.js):
-  Creative Commons Attribution 4.0 International (CC BY 4.0).
-  See LICENSE-ICONS for attribution and the full license link.
+TamCon 3D Icons
+
+Code: MIT, see licenses/MIT.txt.
+Artwork (Clay and Soft Pastel): CC BY 4.0, see licenses/CC-BY-4.0.txt.
+Lora font: SIL Open Font License 1.1, see assets/fonts/lora/LICENSE.

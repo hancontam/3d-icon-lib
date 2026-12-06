@@ -1,0 +1,29 @@
+@import url('./assets/fonts/lora/index.css');
+:root{--type:"Lora Variable","Segoe UI",serif;--control:#e9eff0;--code-chip:#e8edee;--focus:#2c697f;--art-clay:#e3ebef;--art-pastel:#eae8e1}
+:root[lang="zh-Hans"]{--type:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--body:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+:root[lang="zh-Hans"] h1,:root[lang="zh-Hans"] h2{letter-spacing:-.025em}
+:root[data-theme="dark"]{color-scheme:dark;--porcelain:#14212a;--paper:#1b2b36;--ink:#eef4f5;--muted:#b5c7d0;--denim:#385a75;--fog:#2c4453;--rule:#415a68;--gold:#e0b980;--control:#243b48;--code-chip:#2a424e;--focus:#a5d8ee;--art-clay:#314d5d;--art-pastel:#40434a}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--porcelain:#14212a;--paper:#1b2b36;--ink:#eef4f5;--muted:#b5c7d0;--denim:#385a75;--fog:#2c4453;--rule:#415a68;--gold:#e0b980;--control:#243b48;--code-chip:#2a424e;--focus:#a5d8ee;--art-clay:#314d5d;--art-pastel:#40434a}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--focus)}
+.segmented,.doc th{background:var(--control)}.segmented button[aria-pressed=true],.nav nav a[aria-current]{color:var(--ink)}
+p code,td code{background:var(--code-chip)}.tile-art,.detail-art{border-color:var(--rule);background:var(--art-clay)}.tile-art.is-pastel,.detail-art.is-pastel{background:var(--art-pastel)}
+.pastel-sample{background:var(--art-pastel)}.specimen-pair span{color:var(--ink)}.tile-label small{border-color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:clamp(13px,3vw,27px)}
+.prefs{display:flex;gap:6px;align-items:center}
+.prefs select{max-width:130px;min-height:39px;border:1px solid var(--rule);border-radius:6px;padding:5px 3px 5px 6px;background:var(--paper);color:var(--ink);font-size:14px;font-weight:600}
+.detail-content h2,.doc h2{overflow-wrap:anywhere}.filters output{text-align:right}
+@media(max-width:790px){.nav{padding-block:9px;min-height:60px}.nav-right{gap:14px}.nav nav{gap:13px}.nav .external{display:none}}
+@media(max-width:590px){.nav{flex-wrap:wrap;gap:6px;align-items:start}.nav-right{width:100%;justify-content:space-between;gap:6px}.prefs select{font-size:16px;min-height:44px}.search input{font-size:16px}.nav nav a{padding:10px 0}.segmented button{min-height:42px}.doc-nav a{padding:4px 0}}
+@media(max-width:350px){.nav-right{flex-wrap:wrap}.hero h1{font-size:clamp(2.65rem,12vw,3.4rem)}.filters{align-items:start}.filters output{white-space:nowrap}}
+.doc{min-width:0}.doc p code,.doc td code{overflow-wrap:anywhere}
+@media(max-width:650px){.doc-layout{grid-template-columns:minmax(0,1fr)}}
+
+@media(max-width:390px){.doc h1{font-size:2.5rem;overflow-wrap:anywhere}}
+
+/* Keep the close control out of the dialog grid. */
+.detail-inner{grid-template-areas:"preview content";grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+.detail-inner>form{position:absolute;inset:0 0 auto auto;z-index:2}
+.detail-art{grid-area:preview;min-width:0}
+.detail-content{grid-area:content}
+.detail-content .code pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:650px){.detail-inner{grid-template-areas:"preview" "content";grid-template-columns:minmax(0,1fr)}}
