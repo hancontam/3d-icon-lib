@@ -103,8 +103,8 @@ export function localizeGallery(){
  const set=(s,v)=>{const e=document.querySelector(s);if(e)e.textContent=v;};
  set('.skip',words.skip);document.querySelector('.nav nav').setAttribute('aria-label',words.navigation);
  const links=[...document.querySelectorAll('.nav nav a')];links[0].textContent=words.library;links[0].href=homeURL();links[1].textContent=words.docs;links[1].href=docsURL();
- const title=document.querySelector('#title');title.replaceChildren(loc('Icon 3D','3D icons','3D 图标'),document.createElement('br'),loc('của TamCon','by TamCon','TamCon 出品'));
- set('.summary',loc('Từ chiếc bình nước đến những đồ vật quen thuộc. Hai phong cách, cùng một thư viện cho web.','From a water bottle to everyday objects. Two styles in one library for the web.','从水瓶到日常用品。两种风格，一个面向网页的图标库。'));
+ set('#title',loc('Icon 3D','3D icons','3D 图标'));
+ set('.summary',loc('Hai phong cách: Clay và Soft Pastel. Tải ảnh hoặc lấy mã để dùng trên web.','Two styles: Clay and Soft Pastel. Download the images or copy the code for your website.','Clay 与 Soft Pastel 两种风格。下载图片或复制代码，在网页中使用。'));
  set('.hero .main',loc('Khám phá icon','Explore icons','浏览图标'));set('.hero .subtle',loc('Xem tài liệu','Read the docs','查看文档'));document.querySelector('.hero .subtle').href=docsURL();
  set('.specimen figcaption span',loc('Một icon, hai phong cách','One icon, two styles','同一图标，两种风格'));
  document.querySelector('.clay-sample img').alt=loc('Bình nước Clay','Clay water bottle','Clay 风格水瓶');document.querySelector('.pastel-sample img').alt=loc('Bình nước Soft Pastel','Soft Pastel water bottle','Soft Pastel 风格水瓶');
