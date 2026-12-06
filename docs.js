@@ -21,8 +21,7 @@ if(tocNav&&toc.length){
  tocToggle.type='button';tocToggle.className='doc-toc-toggle';
  tocToggle.setAttribute('aria-controls','doc-toc-links');tocToggle.setAttribute('aria-expanded','false');
  const words=document.createElement('span');words.className='doc-toc-text';
- const title=document.createElement('span');title.className='doc-toc-title';title.textContent=tocNav.getAttribute('aria-label');
- tocCurrent.className='doc-toc-current';words.append(title,tocCurrent);
+ tocCurrent.className='doc-toc-current';words.append(tocCurrent);
  const arrow=document.createElementNS('http://www.w3.org/2000/svg','svg');
  arrow.setAttribute('viewBox','0 0 24 24');arrow.setAttribute('aria-hidden','true');
  arrow.innerHTML='<path d="m6 9 6 6 6-6"/>';
@@ -75,7 +74,7 @@ function markSection(){
   if(Math.abs(anchor.section.getBoundingClientRect().top-margin)<=3)anchorY=window.scrollY;
  }
  const sectionLabel=active.link.textContent.trim();
- if(tocCurrent.textContent!==sectionLabel)tocCurrent.textContent=sectionLabel;
+ if(tocCurrent.textContent!==sectionLabel){ tocCurrent.textContent=sectionLabel; tocToggle.setAttribute('aria-label',tocNav.getAttribute('aria-label')+': '+sectionLabel); }
  for(const {link} of toc){
   if(link===active.link)link.setAttribute('aria-current','location');
   else link.removeAttribute('aria-current');
