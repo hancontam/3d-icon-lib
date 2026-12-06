@@ -40,25 +40,25 @@ export default [
     "id": "alarm-clock",
     "label": "Đồng hồ báo thức",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "apple",
     "label": "Táo",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "backpack",
     "label": "Ba lô",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "banana",
     "label": "Chuối",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "battery",
@@ -76,7 +76,7 @@ export default [
     "id": "cat",
     "label": "Mèo",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "chat",
@@ -100,31 +100,31 @@ export default [
     "id": "croissant",
     "label": "Bánh sừng bò",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "crown",
     "label": "Vương miện",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "cupcake",
     "label": "Bánh cupcake",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "desk-lamp",
     "label": "Đèn bàn",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "donut",
     "label": "Bánh donut",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "droplet",
@@ -148,7 +148,7 @@ export default [
     "id": "flower",
     "label": "Bông hoa",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "folder",
@@ -160,25 +160,25 @@ export default [
     "id": "game-controller",
     "label": "Tay cầm chơi game",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "gift",
     "label": "Quà",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "graduation-cap",
     "label": "Mũ tốt nghiệp",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "headphones",
     "label": "Tai nghe",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "heart",
@@ -190,19 +190,19 @@ export default [
     "id": "ice-cream",
     "label": "Kem",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "key",
     "label": "Chìa khóa",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "laptop",
     "label": "Máy tính xách tay",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "leaf",
@@ -214,13 +214,13 @@ export default [
     "id": "light-bulb",
     "label": "Bóng đèn",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "lightning",
     "label": "Tia chớp",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "lock",
@@ -238,55 +238,55 @@ export default [
     "id": "open-book",
     "label": "Sách mở",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "orange",
     "label": "Cam",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "paper-plane",
     "label": "Máy bay giấy",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "pencil",
     "label": "Bút chì",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "pizza",
     "label": "Pizza",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "potted-plant",
     "label": "Chậu cây",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "rainbow",
     "label": "Cầu vồng",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "rocket",
     "label": "Tên lửa",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "scissors",
     "label": "Kéo",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "search",
@@ -310,25 +310,25 @@ export default [
     "id": "smartphone",
     "label": "Điện thoại",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "snowflake",
     "label": "Bông tuyết",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "sofa",
     "label": "Ghế sofa",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "star",
     "label": "Ngôi sao",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "sun",
@@ -340,7 +340,7 @@ export default [
     "id": "teapot",
     "label": "Ấm trà",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "timer",
@@ -352,12 +352,12 @@ export default [
     "id": "umbrella",
     "label": "Ô",
     "clay": true,
-    "pastel": false
+    "pastel": true
   },
   {
     "id": "water-glass",
     "label": "Ly nước",
     "clay": true,
-    "pastel": false
+    "pastel": true
   }
 ];

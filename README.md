@@ -2,7 +2,9 @@
 
 [Thư viện icon](https://hancontam.qd.je/) · Tài liệu: [VI](https://hancontam.qd.je/docs/) / [EN](https://hancontam.qd.je/docs/en/) / [中文](https://hancontam.qd.je/docs/zh/) · [npm](https://www.npmjs.com/package/tamcon-3d-icons)
 
-Icon 3D cho web: 60 tên, 72 ảnh gồm Clay (48) và Soft Pastel (24). Những icon chung giữ cùng tên để đổi phong cách trong code.
+Showcase có 60 tên icon, với 48 bản Clay và 60 bản Soft Pastel.
+
+Gói npm hiện tại (0.1.0) có 48 bản Clay và 24 bản Soft Pastel. Với các biến thể Soft Pastel mới, tải WebP trực tiếp từ thư viện.
 
 ## Cài đặt
 

@@ -26,7 +26,18 @@ export function mountPreferences(){
  function select(id,label,options,value,change){
   const s=document.createElement('select');s.id=id;s.setAttribute('aria-label',label);s.title=label;
   for(const [k,v] of options)s.add(new Option(v,k));
-  s.value=value;s.addEventListener('change',()=>change(s.value));controls.append(s);
+  const field=document.createElement('span');field.className='pref-field';
+  const mark=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  mark.setAttribute('viewBox','0 0 24 24');mark.setAttribute('aria-hidden','true');mark.classList.add('pref-symbol');
+  const themeIcons={
+   system:'<rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M12 17v3m-4 0h8"/>',
+   light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+   dark:'<path d="M20.3 15A8.6 8.6 0 0 1 9 3.7 8.6 8.6 0 1 0 20.3 15Z"/>'
+  };
+  const globe='<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.6" ry="9"/><path d="M3 12h18"/>';
+  const refresh=()=>{mark.innerHTML=id==='theme-select'?(themeIcons[s.value]??themeIcons.system):globe;};
+  s.value=value;refresh();s.addEventListener('change',()=>{refresh();change(s.value);});
+  field.append(mark,s);controls.append(field);
  }
  const mode=document.documentElement.dataset.theme??'system';
  select('theme-select',words.theme,[['system',loc('Hệ thống','System','跟随系统')],['light',loc('Sáng','Light','浅色')],['dark',loc('Tối','Dark','深色')]],mode,v=>{

@@ -5,11 +5,13 @@ const en=x=>x.id.replaceAll('-',' ').replace(/^./, c=>c.toUpperCase());
 const name=x=>loc(x.label,en(x),zh[x.id]??en(x));import {setupCopy} from './copy.js';
 const q=s=>document.querySelector(s), el=(tag,t='')=>Object.assign(document.createElement(tag),{textContent:t});
 const imgPath=(id,style)=>`./assets/${style}/${id}.webp`;
+// Soft Pastel assets in the published npm 0.1.0 tarball.
+const npmPastel010=new Set('battery bell calendar camera chat check cloud coffee-mug droplet envelope flame folder heart house leaf lock moon music-note search settings shopping-bag sun timer water-bottle'.split(' '));
 const styles={'clay':'Clay','soft-pastel':'Soft Pastel'};
 const choices=x=>[...(x.clay?['clay']:[]),...(x.pastel?['soft-pastel']:[])];
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replaceAll('đ','d').replaceAll('-',' ');
 const dialog=q('#detail'), grid=q('#grid'), input=q('#search'), count=q('#count'), group=q('#variants');
-let mode='',format='react',choice='',active=null;
+let mode='',format='react',preferredFormat='react',choice='',active=null;
 const bind=(key,fn)=>document.querySelectorAll(`[data-${key}]`).forEach(b=>b.addEventListener('click',()=>{press(key,b.dataset[key]);fn(b.dataset[key])}));
 function press(key,val){document.querySelectorAll(`[data-${key}]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===val)));}
 function render(){
@@ -44,9 +46,13 @@ function update(){
  im.src=src;im.alt=label+' · '+styles[choice];im.parentElement.classList.toggle('is-pastel',choice==='soft-pastel');
  webp.href=src;webp.download=`${id}-${choice}.webp`;
  png.hidden=choice!=='clay';if(!png.hidden){png.href='./icons/'+id+'.png';png.download=id+'.png';}
- press('variant',choice);code();
+ const onNpm=choice!=='soft-pastel'||npmPastel010.has(id);
+ const notice=q('#variant-availability');notice.hidden=onNpm;
+ notice.textContent=loc('Biến thể này có trên web, chưa có trong npm 0.1.0. Tải WebP hoặc dùng HTML.','This variant is on the web, not in npm 0.1.0. Download the WebP or use HTML.','该变体已在网站提供，尚未进入 npm 0.1.0。请下载 WebP 或使用 HTML。');
+ for(const tab of q('#formats').querySelectorAll('[data-format]'))tab.hidden=!onNpm&&tab.dataset.format!=='html';
+ format=onNpm?preferredFormat:'html';press('format',format);press('variant',choice);code();
 }
-bind('filter',x=>{mode=x;render()});bind('format',x=>{format=x;code()});
+bind('filter',x=>{mode=x;render()});bind('format',x=>{format=x;if(q('#variant-availability').hidden)preferredFormat=x;code()});
 input.addEventListener('input',render);
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 localizeGallery();mountPreferences();setupCopy();render();

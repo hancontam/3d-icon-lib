@@ -9,6 +9,6 @@ for(const id of clay) if(!png.has(id))throw Error('Missing original: '+id);
 const all=[...new Set([...clay,...pastel])].sort(), featured=['water-bottle','camera','calendar','coffee-mug','moon','house'];
 const cards=[...featured.filter(x=>all.includes(x)),...all.filter(x=>!featured.includes(x))].map(id=>({id,label:map.get(id)??id,clay:clay.has(id),pastel:pastel.has(id)}));
 const body='// Generated with node scripts/manifest.mjs\nexport default '+JSON.stringify(cards,null,2)+';\n';
-if(process.argv.includes('--check')){if(fs.readFileSync(at('assets/catalog.js'),'utf8')!==body)throw Error('Outdated catalog')}
+if(process.argv.includes('--check')){if(fs.readFileSync(at('assets/catalog.js'),'utf8').replace(/\r\n/g,'\n')!==body)throw Error('Outdated catalog')}
 else fs.writeFileSync(at('assets/catalog.js'),body);
 console.log(`${cards.length} icons / ${clay.size} Clay / ${pastel.size} Soft Pastel`);
