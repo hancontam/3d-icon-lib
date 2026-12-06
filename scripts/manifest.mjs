@@ -5,6 +5,13 @@ const ids='water-bottle water-glass coffee-mug open-book pencil potted-plant hea
 const map=new Map(ids.map((x,i)=>[x,vi[i]]));
 const names=(p,ext)=>new Set(fs.readdirSync(at(p)).filter(n=>n.endsWith(ext)).map(n=>n.slice(0,-ext.length)));
 const clay=names('assets/clay/','.webp'),pastel=names('assets/soft-pastel/','.webp'),png=names('icons/','.png');
+for(const [variant,ids] of [['clay',clay],['soft-pastel',pastel]]){
+ for(const id of ids){
+  const name='assets/'+variant+'/'+id+'.webp', bytes=fs.readFileSync(at(name));
+  if(bytes.length<20||bytes.toString('ascii',0,4)!=='RIFF'||bytes.toString('ascii',8,12)!=='WEBP'||bytes.readUInt32LE(4)!==bytes.length-8)
+   throw Error('Missing or incomplete WebP: '+name);
+ }
+}
 for(const id of clay) if(!png.has(id))throw Error('Missing original: '+id);
 const all=[...new Set([...clay,...pastel])].sort(), featured=['water-bottle','camera','calendar','coffee-mug','moon','house'];
 const cards=[...featured.filter(x=>all.includes(x)),...all.filter(x=>!featured.includes(x))].map(id=>({id,label:map.get(id)??id,clay:clay.has(id),pastel:pastel.has(id)}));

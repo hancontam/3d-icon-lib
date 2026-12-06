@@ -13,9 +13,52 @@ let frame=0, anchor=toc.find(x=>x.link.hash===location.hash), anchorY=null;
 function focusAnchor(hash){
  anchor=toc.find(x=>x.link.hash===hash);anchorY=null;scheduleSection();
 }
-tocNav?.addEventListener('click',e=>{
- const link=e.target.closest('a[href^="#"]');if(link)focusAnchor(link.hash);
-});
+const compactToc=window.matchMedia('(max-width: 650px)');
+const tocToggle=document.createElement('button');
+const tocCurrent=document.createElement('span');
+const tocList=document.createElement('div');
+if(tocNav&&toc.length){
+ tocToggle.type='button';tocToggle.className='doc-toc-toggle';
+ tocToggle.setAttribute('aria-controls','doc-toc-links');tocToggle.setAttribute('aria-expanded','false');
+ const words=document.createElement('span');words.className='doc-toc-text';
+ const title=document.createElement('span');title.className='doc-toc-title';title.textContent=tocNav.getAttribute('aria-label');
+ tocCurrent.className='doc-toc-current';words.append(title,tocCurrent);
+ const arrow=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ arrow.setAttribute('viewBox','0 0 24 24');arrow.setAttribute('aria-hidden','true');
+ arrow.innerHTML='<path d="m6 9 6 6 6-6"/>';
+ tocToggle.append(words,arrow);
+ tocList.id='doc-toc-links';tocList.className='doc-toc-list';
+ tocList.append(...toc.map(({link})=>link));
+ tocNav.append(tocToggle,tocList);tocNav.classList.add('has-toc-toggle');
+ function close(restore=false){
+  tocToggle.setAttribute('aria-expanded','false');
+  if(restore&&compactToc.matches)tocToggle.focus({preventScroll:true});
+ }
+ tocToggle.addEventListener('click',()=>{
+  const open=tocToggle.getAttribute('aria-expanded')==='true';
+  tocToggle.setAttribute('aria-expanded',String(!open));
+ });
+ tocNav.addEventListener('click',e=>{
+  const link=e.target.closest('a[href^="#"]');
+  if(!link)return;
+  focusAnchor(link.hash);
+  if(!compactToc.matches)return;
+  close();
+  const heading=anchor?.section.querySelector('h2');
+  if(heading){
+   heading.tabIndex=-1;
+   requestAnimationFrame(()=>heading.focus({preventScroll:true}));
+  }
+ });
+ tocNav.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&compactToc.matches&&tocToggle.getAttribute('aria-expanded')==='true'){
+   e.preventDefault();close(true);
+  }
+ });
+ document.addEventListener('pointerdown',e=>{if(!tocNav.contains(e.target))close();});
+ tocNav.addEventListener('focusout',e=>{if(!tocNav.contains(e.relatedTarget))close();});
+ compactToc.addEventListener('change',()=>close());
+}
 function markSection(){
  frame=0;
  if(!toc.length)return;
@@ -31,16 +74,10 @@ function markSection(){
   const margin=parseFloat(getComputedStyle(anchor.section).scrollMarginTop)||0;
   if(Math.abs(anchor.section.getBoundingClientRect().top-margin)<=3)anchorY=window.scrollY;
  }
+ const sectionLabel=active.link.textContent.trim();
+ if(tocCurrent.textContent!==sectionLabel)tocCurrent.textContent=sectionLabel;
  for(const {link} of toc){
-  if(link===active.link){
-   if(link.getAttribute('aria-current')!=='location'){
-    link.setAttribute('aria-current','location');
-    if(tocNav.scrollWidth>tocNav.clientWidth){
-     const navBox=tocNav.getBoundingClientRect(), linkBox=link.getBoundingClientRect();
-     if(linkBox.left<navBox.left||linkBox.right>navBox.right)tocNav.scrollLeft+=linkBox.left-navBox.left;
-    }
-   }
-  }
+  if(link===active.link)link.setAttribute('aria-current','location');
   else link.removeAttribute('aria-current');
  }
 }
