@@ -1,64 +1,35 @@
 # TamCon 3D Icons
 
-Bộ icon 3D phong cách **clay** — bảng màu kem (cream beige) + xanh dusty (dusty blue), nền xanh xám nhạt đồng nhất. Tạo bằng AI, đóng gói đơn giản để dùng ngay.
+[Thư viện icon](https://hancontam.qd.je/) · [Tài liệu](https://hancontam.qd.je/docs/) · [npm](https://www.npmjs.com/package/tamcon-3d-icons)
 
-- Xem trực tuyến: https://hancontam.qd.je
-- Mỗi icon: PNG 1600×1600 trong thư mục `icons/`
-- Web showcase: `index.html` tĩnh, không cần build
+Icon 3D cho web: 60 tên, 72 ảnh gồm Clay (48) và Soft Pastel (24). Những icon chung giữ cùng tên để đổi phong cách trong code.
 
-## Danh sách (48)
+## Cài đặt
 
-| Icon | File |
-| --- | --- |
-| Water Bottle | `icons/water-bottle.png` |
-| Water Glass | `icons/water-glass.png` |
-| Coffee Mug | `icons/coffee-mug.png` |
-| Open Book | `icons/open-book.png` |
-| Pencil | `icons/pencil.png` |
-| Potted Plant | `icons/potted-plant.png` |
-| Headphones | `icons/headphones.png` |
-| Smartphone | `icons/smartphone.png` |
-| Alarm Clock | `icons/alarm-clock.png` |
-| Backpack | `icons/backpack.png` |
-| Heart | `icons/heart.png` |
-| Star | `icons/star.png` |
-| Banana | `icons/banana.png` |
-| Ice Cream | `icons/ice-cream.png` |
-| Donut | `icons/donut.png` |
-| Laptop | `icons/laptop.png` |
-| Camera | `icons/camera.png` |
-| Game Controller | `icons/game-controller.png` |
-| Light Bulb | `icons/light-bulb.png` |
-| Graduation Cap | `icons/graduation-cap.png` |
-| House | `icons/house.png` |
-| Key | `icons/key.png` |
-| Umbrella | `icons/umbrella.png` |
-| Desk Lamp | `icons/desk-lamp.png` |
-| Calendar | `icons/calendar.png` |
-| Sun | `icons/sun.png` |
-| Cloud | `icons/cloud.png` |
-| Moon | `icons/moon.png` |
-| Flower | `icons/flower.png` |
-| Bell | `icons/bell.png` |
-| Teapot | `icons/teapot.png` |
-| Cupcake | `icons/cupcake.png` |
-| Pizza | `icons/pizza.png` |
-| Apple | `icons/apple.png` |
-| Orange | `icons/orange.png` |
-| Croissant | `icons/croissant.png` |
-| Scissors | `icons/scissors.png` |
-| Paper Plane | `icons/paper-plane.png` |
-| Music Note | `icons/music-note.png` |
-| Gift | `icons/gift.png` |
-| Envelope | `icons/envelope.png` |
-| Cat | `icons/cat.png` |
-| Rocket | `icons/rocket.png` |
-| Rainbow | `icons/rainbow.png` |
-| Snowflake | `icons/snowflake.png` |
-| Lightning | `icons/lightning.png` |
-| Sofa | `icons/sofa.png` |
-| Crown | `icons/crown.png` |
+```sh
+npm install tamcon-3d-icons
+```
 
-## Style lock (để thêm icon mới cùng gu)
+```jsx
+import { Icon } from 'tamcon-3d-icons/react';
 
-> 3D clay render, matte cream beige + dusty blue palette, soft studio lighting, plain solid very light blue-grey background filling the whole frame, single object centered with generous margins, no text.
+<Icon name="water-bottle" variant="soft-pastel" size={48} />
+```
+
+Với JavaScript hoặc TypeScript, import `iconUrl` từ `tamcon-3d-icons`. Chỉ cần vài icon? Import từng file từ `tamcon-3d-icons/assets/<variant>/<icon>.webp`. Xem [tài liệu](https://hancontam.qd.je/docs/) cho API và ví dụ.
+
+## Chạy showcase
+
+Từ gốc repo, chạy `python -m http.server 4173` và mở `http://localhost:4173`. Đây là website tĩnh, dùng chung CSS cho thư viện và docs, không cần WebGL hay dựng dự án.
+
+- `icons/`: PNG Clay gốc, giữ nguyên URL cũ.
+- `assets/clay/`, `assets/soft-pastel/`: WebP hiển thị và tải trên showcase.
+- `docs/`: hướng dẫn sử dụng package.
+- `site.css`: màu, chữ, nút và trạng thái tương tác dùng chung.
+- `scripts/manifest.mjs`: tạo danh sách icon từ ảnh thực tế.
+
+Sau khi thêm ảnh, chạy `node scripts/manifest.mjs` và commit manifest cùng ảnh. Kiểm tra bằng `node scripts/manifest.mjs --check`.
+
+## Giấy phép
+
+Mã: [MIT](LICENSE-CODE). Hình icon: [CC BY 4.0](LICENSE-ICONS). Ghi công **TamCon 3D Icons** và nêu nếu đã chỉnh sửa ảnh.

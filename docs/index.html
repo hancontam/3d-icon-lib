@@ -1,0 +1,27 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Cài đặt và dùng TamCon 3D Icons trong React, JavaScript hoặc HTML."><title>Tài liệu · TamCon 3D Icons</title><link rel="icon" href="../assets/soft-pastel/water-bottle.webp"><link rel="stylesheet" href="../site.css"><script type="module">import {setupCopy} from '../copy.js';setupCopy();</script></head>
+<body><a class="skip" href="#main">Đến nội dung</a><header class="top"><div class="shell nav"><a class="brand" href="../"><span class="mark" aria-hidden="true"></span>TamCon <small>3D Icons</small></a><nav aria-label="Điều hướng"><a href="../">Bộ icon</a><a aria-current="page" href="./">Tài liệu</a><a class="external" href="https://github.com/hancontam/3d-icon-lib">GitHub</a></nav></div></header>
+<main id="main" class="shell doc-layout"><nav class="doc-nav" aria-label="Trong trang"><a href="#install">Cài đặt</a><a href="#react">React</a><a href="#javascript">JavaScript &amp; TypeScript</a><a href="#html">Ảnh riêng và HTML</a><a href="#variants">Phong cách</a><a href="#license">Giấy phép</a></nav><article class="doc"><h1>Tài liệu sử dụng</h1><p class="lead">Dùng bộ icon trong React, JavaScript hoặc tải ảnh trực tiếp. Hai phong cách dùng chung tên cho những icon trùng nhau.</p>
+<section id="install"><h2>Cài đặt</h2><p>Với dự án dùng npm và Node.js 18 trở lên:</p><div class="code"><pre><code id="install-cmd">npm install tamcon-3d-icons</code></pre><button class="copy" type="button" data-copy="install-cmd">Sao chép</button></div><p><a href="https://www.npmjs.com/package/tamcon-3d-icons">Xem package trên npm</a>. Không dùng npm? Xem <a href="#html">Ảnh riêng và HTML</a>.</p></section>
+<section id="react"><h2>React</h2><p>Dùng component <code>Icon</code> với React 17, 18 hoặc 19. Component tạo thẻ <code>&lt;img&gt;</code> cho web, không phải React Native.</p><div class="code"><pre><code id="react-code">import { Icon } from 'tamcon-3d-icons/react';
+
+export function WaterReminder() {
+  return (
+    &lt;button type="button"&gt;
+      &lt;Icon name="water-bottle" variant="soft-pastel" size={48} /&gt;
+      Uống nước
+    &lt;/button&gt;
+  );
+}</code></pre><button class="copy" type="button" data-copy="react-code">Sao chép</button></div><p><code>size</code> mặc định là 40 px. Thêm <code>alt</code> nếu một mình icon mang ý nghĩa cho người dùng.</p></section>
+<section id="javascript"><h2>JavaScript và TypeScript</h2><p>Package có sẵn kiểu TypeScript. <code>iconUrl()</code> trả URL dữ liệu WebP dùng offline, không gọi CDN.</p><div class="code"><pre><code id="js-code">import { iconUrl } from 'tamcon-3d-icons';
+
+const img = new Image(48, 48);
+img.src = iconUrl('camera', { variant: 'clay' });
+img.alt = 'Máy ảnh';
+document.body.append(img);</code></pre><button class="copy" type="button" data-copy="js-code">Sao chép</button></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">API</th><th scope="col">Dùng để</th></tr></thead><tbody><tr><td><code>iconNames</code></td><td>Lấy danh sách tên icon.</td></tr><tr><td><code>variants</code></td><td>Lấy danh sách hai phong cách.</td></tr><tr><td><code>iconVariants(name)</code></td><td>Xem icon có những phong cách nào.</td></tr><tr><td><code>hasIcon(name, variant?)</code></td><td>Kiểm tra tên hoặc cặp tên và phong cách.</td></tr><tr><td><code>iconUrl(name, options?)</code></td><td>Lấy URL WebP. Tên không có sẽ báo lỗi.</td></tr></tbody></table></div></section>
+<section id="html"><h2>Ảnh riêng và HTML</h2><p>Chỉ dùng vài icon? Import từng ảnh trong Vite hoặc bundler hỗ trợ WebP để không đưa cả bộ vào JavaScript.</p><div class="code"><pre><code id="asset-code">import bottle from 'tamcon-3d-icons/assets/soft-pastel/water-bottle.webp';</code></pre><button class="copy" type="button" data-copy="asset-code">Sao chép</button></div><p>Hoặc tải ảnh từ <a href="../#library">thư viện</a>, đặt vào dự án rồi dùng <code>&lt;img&gt;</code>. Cách này cũng phù hợp nếu trang không cho phép <code>data:</code> trong <code>img-src</code>.</p><div class="code"><pre><code id="html-code">&lt;img src="./images/water-bottle-soft-pastel.webp"
+     width="48" height="48" alt="Bình nước"&gt;</code></pre><button class="copy" type="button" data-copy="html-code">Sao chép</button></div></section>
+<section id="variants"><h2>Hai phong cách</h2><p><strong>Clay</strong> dùng tông kem và xanh dusty trên nền xanh xám. Có WebP nhẹ và PNG gốc. <strong>Soft Pastel</strong> nhiều màu hơn, nền trong suốt, tải WebP.</p><p>Package mặc định dùng <code>clay</code>. Nếu icon chỉ có kiểu còn lại, package tự dùng kiểu đó. Chọn <code>fallback: false</code> nếu chỉ chấp nhận phong cách đã yêu cầu.</p></section>
+<section id="license"><h2>Giấy phép và ghi công</h2><p>Mã package: <a href="https://github.com/hancontam/3d-icon-lib/blob/main/LICENSE-CODE">MIT</a>. Hình icon Clay và Soft Pastel: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Khi dùng lại ảnh, ghi công TamCon và nêu nếu đã chỉnh sửa.</p><div class="code"><pre><code id="credit">“TamCon 3D Icons” của TamCon (https://hancontam.qd.je/).
+Giấy phép CC BY 4.0: https://creativecommons.org/licenses/by/4.0/</code></pre><button class="copy" type="button" data-copy="credit">Sao chép</button></div></section>
+<p id="copy-status" role="status" class="sr-only"></p></article></main><footer class="shell footer"><span>TamCon 3D Icons</span><a href="../">Bộ icon</a><a href="https://github.com/hancontam/3d-icon-lib">GitHub</a></footer></body></html>
