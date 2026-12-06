@@ -29,8 +29,6 @@ export function mountLookbook(showIcon){
  use('launcher','<div class="look-launcher">'+app('water-bottle',l('Uống nước','Hydrate','喝水'))+app('camera',l('Kho ảnh','Photos','照片'))+app('moon',l('Giấc ngủ','Sleep','睡眠'))+'</div><div class="look-browser"><span>'+icon('camera',16)+'<small aria-live="polite">'+l('Kho ảnh','Photos','照片')+'</small></span><span aria-hidden="true">＋</span></div>',caption(l('Icon ứng dụng & favicon','App icons & favicons','应用图标与网站图标'),l('Chọn một ứng dụng để thử favicon trên tab thật.','Pick an app to try its favicon in your browser tab.','选择应用，在浏览器标签页上查看它的网站图标。'),'camera')),
  use('editor','<div class="look-panel"><strong>'+l('Tùy chọn','Quick settings','快捷设置')+'</strong><div class="look-toolbar">'+inline('house',l('Trang chủ','Home','首页'))+inline('bell',l('Thông báo','Alerts','通知'))+inline('heart',l('Yêu thích','Saved','收藏'))+'</div><div class="look-inline"><span>'+l('Cỡ icon','Icon size','图标尺寸')+'</span>'+[16,24,32,48].map(n=>'<div>'+icon('bell',n)+'<small>'+n+'</small></div>').join('')+'</div></div>',caption(l('Điều hướng & icon cạnh chữ','Navigation & inline icons','导航及行内图标'),l('So nét thật ở 16, 24, 32 và 48 px.','Check legibility at 16, 24, 32, and 48 px.','比较 16、24、32 和 48 像素下的清晰度。'),'bell'))
  ].join('');
- const selector=book.querySelector('.look-style').cloneNode(true);
- book.querySelector('.look-projects-head').append(selector);
  const buttons=[...book.querySelectorAll('[data-look-style]')];
  const tabs=[...book.querySelectorAll('[data-launch]')];
  const tabIcon=book.querySelector('.look-browser img');
