@@ -11,6 +11,8 @@ document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
 if(isDocs)save(settings.language,lang);
 export const loc=(vi,en,zh)=>({vi,en,zh})[lang];
 export const homeURL=(l=lang)=>{const u=new URL(root);if(l!=='vi')u.searchParams.set('lang',l);else u.searchParams.set('lang','vi');return u;};
+export const showcaseURL=(l=lang)=>new URL('showcase/'+homeURL(l).search,root);
+const isShowcase=location.pathname===showcaseURL().pathname||location.pathname===new URL('showcase/index.html',root).pathname;
 export const docsURL=(l=lang)=>new URL(routes[l],root);
 export const words={
  skip:loc('Đến nội dung','Skip to content','跳转到正文'),navigation:loc('Điều hướng','Navigation','导航'),
@@ -94,15 +96,18 @@ export function mountPreferences(){
   save(settings.theme,v);
  });
  select('language-select',words.language,[['vi','Tiếng Việt','VI','vi'],['en','English','EN','en'],['zh','简体中文','中文','zh-Hans']],lang,v=>{
-  save(settings.language,v);const next=isDocs?docsURL(v):homeURL(v);next.hash=location.hash;location.assign(next);
+  save(settings.language,v);const next=isDocs?docsURL(v):isShowcase?showcaseURL(v):homeURL(v);next.hash=location.hash;location.assign(next);
  });
  const brand=document.querySelector('.brand');if(brand)brand.href=homeURL();
+ for(const a of nav.querySelectorAll('[data-showcase]')){a.href=showcaseURL();a.textContent=loc('Showcase','Showcase','应用展示');}
 }
 export function localizeGallery(){
  if(isDocs)return;
+ if(isShowcase)document.title=loc('Showcase','Showcase','应用展示')+' · TamCon 3D Icons';
  const set=(s,v)=>{const e=document.querySelector(s);if(e)e.textContent=v;};
  set('.skip',words.skip);document.querySelector('.nav nav').setAttribute('aria-label',words.navigation);
- const links=[...document.querySelectorAll('.nav nav a')];links[0].textContent=words.library;links[0].href=homeURL();links[1].textContent=words.docs;links[1].href=docsURL();
+ const links=[...document.querySelectorAll('.nav nav a:not([data-showcase])')];links[0].textContent=words.library;links[0].href=homeURL();links[1].textContent=words.docs;links[1].href=docsURL();
+ if(document.querySelector('#grid')){
  set('#title',loc('Icon 3D','3D icons','3D 图标'));
  set('.summary',loc('Hai phong cách: Clay và Soft Pastel. Tải ảnh hoặc lấy mã để dùng trên web.','Two styles: Clay and Soft Pastel. Download the images or copy the code for your website.','Clay 与 Soft Pastel 两种风格。下载图片或复制代码，在网页中使用。'));
  set('.hero .main',loc('Khám phá icon','Explore icons','浏览图标'));set('.hero .subtle',loc('Xem tài liệu','Read the docs','查看文档'));document.querySelector('.hero .subtle').href=docsURL();
@@ -112,6 +117,7 @@ export function localizeGallery(){
  const search=document.querySelector('#search');search.placeholder=loc('Tìm icon…','Search icons…','搜索图标…');search.setAttribute('aria-label',loc('Tìm icon','Search icons','搜索图标'));
  set('[data-filter=""]',loc('Tất cả','All','全部'));document.querySelector('.filters .segmented').setAttribute('aria-label',loc('Lọc theo phong cách','Filter by style','按风格筛选'));
  set('#empty',loc('Không tìm thấy icon. Thử từ khóa khác hoặc chọn “Tất cả”.','No icons found. Try another search or select All.','未找到图标。请更换关键词或选择“全部”。'));
+ }
  set('#webp',loc('Tải WebP','Download WebP','下载 WebP'));set('#png',loc('Tải PNG','Download PNG','下载 PNG'));set('.copy',words.copy);
  document.querySelector('#variants').setAttribute('aria-label',loc('Chọn phong cách','Choose a style','选择风格'));
  document.querySelector('#formats').setAttribute('aria-label',loc('Định dạng mã','Code format','代码格式'));

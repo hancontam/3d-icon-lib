@@ -1,10 +1,10 @@
-import {loc,localizeGallery,mountPreferences} from './locale.js';
+import {loc,localizeGallery,mountPreferences,showcaseURL} from './locale.js';
 import cards from './assets/catalog.js';
 const zh={"water-bottle":"水瓶","water-glass":"水杯","coffee-mug":"咖啡杯","open-book":"打开的书","pencil":"铅笔","potted-plant":"盆栽","headphones":"耳机","smartphone":"手机","alarm-clock":"闹钟","backpack":"背包","heart":"爱心","star":"星星","banana":"香蕉","ice-cream":"冰淇淋","donut":"甜甜圈","laptop":"笔记本电脑","camera":"相机","game-controller":"游戏手柄","light-bulb":"灯泡","graduation-cap":"学士帽","house":"房子","key":"钥匙","umbrella":"雨伞","desk-lamp":"台灯","calendar":"日历","sun":"太阳","cloud":"云朵","moon":"月亮","flower":"花","bell":"铃铛","teapot":"茶壶","cupcake":"纸杯蛋糕","pizza":"披萨","apple":"苹果","orange":"橙子","croissant":"牛角面包","scissors":"剪刀","paper-plane":"纸飞机","music-note":"音符","gift":"礼物","envelope":"信封","cat":"猫","rocket":"火箭","rainbow":"彩虹","snowflake":"雪花","lightning":"闪电","sofa":"沙发","crown":"皇冠","battery":"电池","chat":"聊天","check":"完成","droplet":"水滴","flame":"火焰","folder":"文件夹","lock":"锁","search":"搜索","settings":"设置","shopping-bag":"购物袋","timer":"计时器","leaf":"叶子"};
 const en=x=>x.id.replaceAll('-',' ').replace(/^./, c=>c.toUpperCase());
 const name=x=>loc(x.label,en(x),zh[x.id]??en(x));import {setupCopy} from './copy.js';
 const q=s=>document.querySelector(s), el=(tag,t='')=>Object.assign(document.createElement(tag),{textContent:t});
-const imgPath=(id,style)=>`./assets/${style}/${id}.webp`;
+const imgPath=(id,style)=>new URL('./assets/'+style+'/'+id+'.webp',import.meta.url).href;
 // Soft Pastel assets in the published npm 0.1.0 tarball.
 const npmPastel010=new Set('battery bell calendar camera chat check cloud coffee-mug droplet envelope flame folder heart house leaf lock moon music-note search settings shopping-bag sun timer water-bottle'.split(' '));
 const styles={'clay':'Clay','soft-pastel':'Soft Pastel'};
@@ -45,7 +45,7 @@ function update(){
  const {id}=active,label=name(active);const src=imgPath(id,choice), im=q('#detail-img'), png=q('#png'), webp=q('#webp');
  im.src=src;im.alt=label+' · '+styles[choice];im.parentElement.classList.toggle('is-pastel',choice==='soft-pastel');
  webp.href=src;webp.download=`${id}-${choice}.webp`;
- png.hidden=choice!=='clay';if(!png.hidden){png.href='./assets/clay-transparent/'+id+'.png';png.download=id+'-clay.png';}
+ png.hidden=choice!=='clay';if(!png.hidden){png.href=new URL('./assets/clay-transparent/'+id+'.png',import.meta.url);png.download=id+'-clay.png';}
  const onNpm=choice==='soft-pastel'&&npmPastel010.has(id);
  const notice=q('#variant-availability');notice.hidden=onNpm;
  notice.textContent=choice==='clay'
@@ -54,7 +54,20 @@ function update(){
  for(const tab of q('#formats').querySelectorAll('[data-format]'))tab.hidden=!onNpm&&tab.dataset.format!=='html';
  format=onNpm?preferredFormat:'html';press('format',format);press('variant',choice);code();
 }
-bind('filter',x=>{mode=x;render()});bind('format',x=>{format=x;if(q('#variant-availability').hidden)preferredFormat=x;code()});
-input.addEventListener('input',render);
+if(grid){
+ bind('filter',x=>{mode=x;render()});
+ input.addEventListener('input',render);
+}
+bind('format',x=>{format=x;if(q('#variant-availability').hidden)preferredFormat=x;code()});
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
-localizeGallery();mountPreferences();setupCopy();render();
+localizeGallery();mountPreferences();setupCopy();
+if(grid){
+ render();
+ if(['#lookbook','#use-cases'].includes(location.hash)){
+   const next=showcaseURL();next.hash=location.hash;location.replace(next);
+ }
+}
+export function openIcon(id,style){
+ const card=cards.find(x=>x.id===id);
+ if(card&&choices(card).includes(style))show(card,style);
+}
