@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TamCon 3D Icons — Thư viện icon 3D clay</title>
+<meta name="description" content="Bộ icon 3D phong cách clay: kem + xanh dusty, nền xanh xám nhạt. Tải PNG miễn phí." />
+<link rel="icon" type="image/png" href="icons/water-bottle.png" />
+<style>
+  :root {
+    --bg: #eef3f8;
+    --card: #ffffff;
+    --ink: #22303e;
+    --muted: #6b7d8f;
+    --accent: #5b84ae;
+    --line: #dde6ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+  header {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 24px 8px;
+    text-align: center;
+  }
+  header .logo { width: 84px; height: 84px; border-radius: 20px; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-top: 14px; }
+  header p { color: var(--muted); margin-top: 8px; font-size: 1rem; }
+  header .count {
+    display: inline-block; margin-top: 14px; padding: 4px 12px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--card); color: var(--muted); font-size: 0.85rem;
+  }
+  .toolbar {
+    max-width: 1080px; margin: 26px auto 0; padding: 0 24px;
+    display: flex; justify-content: center;
+  }
+  .toolbar input {
+    width: min(420px, 100%); padding: 11px 16px; font-size: 0.95rem;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+    color: var(--ink); outline: none;
+  }
+  .toolbar input:focus { border-color: var(--accent); }
+  main {
+    max-width: 1080px; margin: 0 auto; padding: 28px 24px 20px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 14px; text-align: center;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(34,48,62,.08); }
+  .card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: block; }
+  .card .name { margin-top: 12px; font-size: 0.92rem; font-weight: 600; }
+  .card .dl {
+    display: inline-block; margin-top: 8px; padding: 6px 14px;
+    border-radius: 999px; border: 1px solid var(--line);
+    color: var(--accent); text-decoration: none; font-size: 0.83rem; font-weight: 600;
+  }
+  .card .dl:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 30px 0; display: none; }
+  footer {
+    max-width: 1080px; margin: 0 auto; padding: 18px 24px 46px;
+    text-align: center; color: var(--muted); font-size: 0.85rem;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="icons/water-bottle.png" alt="TamCon 3D Icons" />
+    <h1>TamCon 3D Icons</h1>
+    <p>Bộ icon 3D phong cách clay — kem &amp; xanh dusty, nền xanh xám nhạt. Bấm tải để lấy file PNG.</p>
+    <span class="count">12 icons · PNG 1600×1600</span>
+  </header>
+
+  <div class="toolbar">
+    <input id="search" type="text" placeholder="Tìm icon… (vd: book, heart, clock)" />
+  </div>
+
+  <main id="grid"></main>
+  <p class="empty" id="empty">Không thấy icon nào khớp.</p>
+
+  <footer>
+    TamCon 3D Icons · Mã nguồn: <a href="https://github.com/hancontam/3d-icon-lib" target="_blank" rel="noopener">github.com/hancontam/3d-icon-lib</a>
+  </footer>
+
+<script>
+  const ICONS = [
+    "water-bottle", "water-glass", "coffee-mug", "open-book",
+    "pencil", "potted-plant", "headphones", "smartphone",
+    "alarm-clock", "backpack", "heart", "star"
+  ];
+  const grid = document.getElementById("grid");
+  const empty = document.getElementById("empty");
+
+  function render(filter) {
+    grid.innerHTML = "";
+    let shown = 0;
+    for (const name of ICONS) {
+      if (filter && !name.includes(filter)) continue;
+      shown++;
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML =
+        '<img src="icons/' + name + '.png" alt="' + name + '" loading="lazy" />' +
+        '<div class="name">' + name + '</div>' +
+        '<a class="dl" href="icons/' + name + '.png" download>Tải PNG</a>';
+      grid.appendChild(card);
+    }
+    empty.style.display = shown ? "none" : "block";
+  }
+
+  document.getElementById("search").addEventListener("input", (e) => {
+    render(e.target.value.trim().toLowerCase());
+  });
+
+  render("");
+</script>
+</body>
+</html>
