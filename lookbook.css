@@ -3,7 +3,6 @@
 .look-hero{color:var(--look-ink);background:var(--look-paper);border-radius:30px 30px 30px 6px;display:grid;grid-template-columns:1fr 1.13fr;align-items:center;gap:clamp(12px,4vw,54px);padding:clamp(20px,4vw,52px);min-width:0}
 .look-hero h1{font-family:system-ui,sans-serif;letter-spacing:-.055em;font-weight:720;font-size:clamp(2.4rem,5.6vw,5rem);line-height:1.05;margin:0 0 20px;max-width:10ch}
 .look-intro{max-width:34ch;line-height:1.6;margin:0 0 25px;font-size:1.03rem}
-.look-actions{display:flex;gap:12px 16px;flex-wrap:wrap;align-items:center}
 .look-style{margin:0 0 16px}
 .look-hero .look-style{color:var(--ink)}
 .look-hero .button.subtle{background:var(--paper);color:var(--ink)}
@@ -14,7 +13,7 @@
 .look-case h3{margin:0;font-size:1rem;font-family:system-ui,sans-serif;line-height:1.3;font-weight:740;letter-spacing:-.016em}
 .look-case p{margin:4px 0 0;font-size:.83rem;line-height:1.45;color:var(--muted)}
 .look-wellness p{color:var(--look-ink)}
-.look-link{white-space:nowrap;flex-shrink:0}
+.look-link{border:0;background:transparent;min-height:44px;padding:0 0 0 8px;white-space:nowrap;flex-shrink:0;text-decoration:underline;text-underline-offset:3px;font-size:.83rem;font-weight:650}
 .look-icon{object-fit:contain;display:block;flex:none;max-width:100%}
 .look-wellness .look-stage{background:var(--look-strong);min-height:280px;padding:clamp(11px,3vw,30px)}
 .look-device{border-radius:18px;background:#fcfbff;width:100%;max-width:420px;box-shadow:0 13px 25px #25184926;overflow:hidden}
