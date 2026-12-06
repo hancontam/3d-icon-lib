@@ -7,6 +7,7 @@
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--focus)}
 .segmented,.doc th{background:var(--control)}.segmented button[aria-pressed=true],.nav nav a[aria-current]{color:var(--ink)}
 p code,td code{background:var(--code-chip)}.tile-art,.detail-art{border-color:var(--rule);background:var(--art-clay)}.tile-art.is-pastel,.detail-art.is-pastel{background:var(--art-pastel)}
+.clay-sample{background:var(--art-clay)}
 .pastel-sample{background:var(--art-pastel)}.specimen-pair span{color:var(--ink)}.tile-label small{border-color:var(--gold)}
 .nav-right{display:flex;align-items:center;gap:clamp(13px,3vw,27px)}
 .top{position:relative;z-index:5}

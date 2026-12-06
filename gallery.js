@@ -45,10 +45,12 @@ function update(){
  const {id}=active,label=name(active);const src=imgPath(id,choice), im=q('#detail-img'), png=q('#png'), webp=q('#webp');
  im.src=src;im.alt=label+' · '+styles[choice];im.parentElement.classList.toggle('is-pastel',choice==='soft-pastel');
  webp.href=src;webp.download=`${id}-${choice}.webp`;
- png.hidden=choice!=='clay';if(!png.hidden){png.href='./icons/'+id+'.png';png.download=id+'.png';}
- const onNpm=choice!=='soft-pastel'||npmPastel010.has(id);
+ png.hidden=choice!=='clay';if(!png.hidden){png.href='./assets/clay-transparent/'+id+'.png';png.download=id+'-clay.png';}
+ const onNpm=choice==='soft-pastel'&&npmPastel010.has(id);
  const notice=q('#variant-availability');notice.hidden=onNpm;
- notice.textContent=loc('Biến thể này có trên web, chưa có trong npm 0.1.0. Tải WebP hoặc dùng HTML.','This variant is on the web, not in npm 0.1.0. Download the WebP or use HTML.','该变体已在网站提供，尚未进入 npm 0.1.0。请下载 WebP 或使用 HTML。');
+ notice.textContent=choice==='clay'
+  ?loc('Clay nền trong suốt chưa có trong npm 0.1.0. Tải ảnh hoặc dùng HTML.','Transparent Clay is not included in npm 0.1.0. Download the image or use HTML.','透明背景的 Clay 尚未包含在 npm 0.1.0 中。可下载图片或使用 HTML。')
+  :loc('Biến thể này có trên web, chưa có trong npm 0.1.0. Tải WebP hoặc dùng HTML.','This variant is on the web, not in npm 0.1.0. Download the WebP or use HTML.','该变体已在网站提供，尚未进入 npm 0.1.0。请下载 WebP 或使用 HTML。');
  for(const tab of q('#formats').querySelectorAll('[data-format]'))tab.hidden=!onNpm&&tab.dataset.format!=='html';
  format=onNpm?preferredFormat:'html';press('format',format);press('variant',choice);code();
 }

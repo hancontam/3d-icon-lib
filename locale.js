@@ -112,7 +112,7 @@ export function localizeGallery(){
  const search=document.querySelector('#search');search.placeholder=loc('Tìm icon…','Search icons…','搜索图标…');search.setAttribute('aria-label',loc('Tìm icon','Search icons','搜索图标'));
  set('[data-filter=""]',loc('Tất cả','All','全部'));document.querySelector('.filters .segmented').setAttribute('aria-label',loc('Lọc theo phong cách','Filter by style','按风格筛选'));
  set('#empty',loc('Không tìm thấy icon. Thử từ khóa khác hoặc chọn “Tất cả”.','No icons found. Try another search or select All.','未找到图标。请更换关键词或选择“全部”。'));
- set('#webp',loc('Tải WebP','Download WebP','下载 WebP'));set('#png',loc('Tải PNG gốc','Download original PNG','下载原始 PNG'));set('.copy',words.copy);
+ set('#webp',loc('Tải WebP','Download WebP','下载 WebP'));set('#png',loc('Tải PNG','Download PNG','下载 PNG'));set('.copy',words.copy);
  document.querySelector('#variants').setAttribute('aria-label',loc('Chọn phong cách','Choose a style','选择风格'));
  document.querySelector('#formats').setAttribute('aria-label',loc('Định dạng mã','Code format','代码格式'));
  document.querySelector('.close').setAttribute('aria-label',words.close);

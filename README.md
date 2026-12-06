@@ -2,9 +2,9 @@
 
 [Thư viện icon](https://hancontam.qd.je/) · Tài liệu: [VI](https://hancontam.qd.je/docs/) / [EN](https://hancontam.qd.je/docs/en/) / [中文](https://hancontam.qd.je/docs/zh/) · [npm](https://www.npmjs.com/package/tamcon-3d-icons)
 
-Showcase có 60 tên icon, với 48 bản Clay và 60 bản Soft Pastel.
+Showcase có 60 tên icon, mỗi tên có đủ hai phong cách Clay và Soft Pastel. Cả hai đều có nền trong suốt.
 
-Gói npm hiện tại (0.1.0) có 48 bản Clay và 24 bản Soft Pastel. Với các biến thể Soft Pastel mới, tải WebP trực tiếp từ thư viện.
+Gói npm 0.1.0 vẫn chứa 48 bản Clay có nền và 24 bản Soft Pastel. Tải Clay trong suốt hoặc các biến thể còn lại trực tiếp từ showcase.
 
 ## Cài đặt
 
@@ -25,6 +25,7 @@ Với JavaScript hoặc TypeScript, import `iconUrl` từ `tamcon-3d-icons`. Ch�
 Từ gốc repo, chạy `python -m http.server 4173` và mở `http://localhost:4173`. Đây là website tĩnh, dùng chung CSS cho thư viện và docs, không cần WebGL hay dựng dự án.
 
 - `icons/`: PNG Clay gốc, giữ nguyên URL cũ.
+- `assets/clay-transparent/`: PNG Clay 1600 × 1600 nền trong suốt.
 - `assets/clay/`, `assets/soft-pastel/`: WebP hiển thị và tải trên showcase.
 - `docs/`: hướng dẫn sử dụng package.
 - `site.css`: màu, chữ, nút và trạng thái tương tác dùng chung.

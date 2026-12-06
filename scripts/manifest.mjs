@@ -12,7 +12,13 @@ for(const [variant,ids] of [['clay',clay],['soft-pastel',pastel]]){
    throw Error('Missing or incomplete WebP: '+name);
  }
 }
-for(const id of clay) if(!png.has(id))throw Error('Missing original: '+id);
+for(const id of clay){
+ if(!png.has(id))throw Error('Missing original: '+id);
+ const name='assets/clay-transparent/'+id+'.png';
+ const bytes=fs.readFileSync(at(name));
+ if(bytes.length<33||bytes.toString('hex',0,8)!=='89504e470d0a1a0a'||bytes.readUInt32BE(16)!==1600||bytes.readUInt32BE(20)!==1600||bytes[25]!==6)
+  throw Error('Expected a 1600 × 1600 RGBA PNG: '+name);
+}
 const all=[...new Set([...clay,...pastel])].sort(), featured=['water-bottle','camera','calendar','coffee-mug','moon','house'];
 const cards=[...featured.filter(x=>all.includes(x)),...all.filter(x=>!featured.includes(x))].map(id=>({id,label:map.get(id)??id,clay:clay.has(id),pastel:pastel.has(id)}));
 const body='// Generated with node scripts/manifest.mjs\nexport default '+JSON.stringify(cards,null,2)+';\n';
