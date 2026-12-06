@@ -6,7 +6,7 @@ Bộ icon 3D phong cách **clay** — bảng màu kem (cream beige) + xanh dusty
 - Mỗi icon: PNG 1600×1600 trong thư mục `icons/`
 - Web showcase: `index.html` tĩnh, không cần build
 
-## Danh sách (30)
+## Danh sách (48)
 
 | Icon | File |
 | --- | --- |
@@ -40,6 +40,24 @@ Bộ icon 3D phong cách **clay** — bảng màu kem (cream beige) + xanh dusty
 | Moon | `icons/moon.png` |
 | Flower | `icons/flower.png` |
 | Bell | `icons/bell.png` |
+| Teapot | `icons/teapot.png` |
+| Cupcake | `icons/cupcake.png` |
+| Pizza | `icons/pizza.png` |
+| Apple | `icons/apple.png` |
+| Orange | `icons/orange.png` |
+| Croissant | `icons/croissant.png` |
+| Scissors | `icons/scissors.png` |
+| Paper Plane | `icons/paper-plane.png` |
+| Music Note | `icons/music-note.png` |
+| Gift | `icons/gift.png` |
+| Envelope | `icons/envelope.png` |
+| Cat | `icons/cat.png` |
+| Rocket | `icons/rocket.png` |
+| Rainbow | `icons/rainbow.png` |
+| Snowflake | `icons/snowflake.png` |
+| Lightning | `icons/lightning.png` |
+| Sofa | `icons/sofa.png` |
+| Crown | `icons/crown.png` |
 
 ## Style lock (để thêm icon mới cùng gu)
 
