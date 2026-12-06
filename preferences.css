@@ -32,7 +32,7 @@ p code,td code{background:var(--code-chip)}.tile-art,.detail-art{border-color:va
 .detail-content h2,.doc h2{overflow-wrap:anywhere}.filters output{text-align:right}
 @media(max-width:790px){.nav{padding-block:9px;min-height:60px}.nav-right{gap:14px}.nav nav{gap:13px}.nav nav .external{display:inline}
  #theme-select{min-width:44px;min-height:44px;padding-inline:0}
- #theme-select span,#theme-select .pref-chevron{display:none}
+ #theme-select span{display:none}
  #theme-select .pref-symbol{width:18px;height:18px}}
 @media(max-width:590px){.nav{flex-wrap:wrap;gap:6px;align-items:start}.nav-right{width:100%;justify-content:space-between;flex-wrap:wrap;gap:6px}.nav nav{gap:10px}.nav nav a{white-space:nowrap}.pref-trigger{font-size:.875rem;min-height:44px;padding-inline:7px;gap:4px}.pref-trigger .pref-symbol{width:14px;height:14px}.search input{font-size:16px}.nav nav a{padding:10px 0}.segmented button{min-height:42px}.doc-nav a{padding:4px 0}}
 @media(max-width:350px){.hero h1{font-size:clamp(2.65rem,12vw,3.4rem)}.filters{align-items:start}.filters output{white-space:nowrap}}
